@@ -1,0 +1,123 @@
+{% extends "base.html" %}
+
+{% block nav %}
+<nav>
+  <a href="/menu" class="nav-logo">
+    <div class="nav-logo-icon">🍕</div>
+    <span class="nav-logo-text">Pizza<span>Store</span></span>
+  </a>
+  <div class="nav-right">
+    <span class="nav-user">Olá, {{ user_name }} 👋</span>
+    <a href="/cart" class="btn btn-ghost">🛒 Carrinho</a>
+    <a href="/history" class="btn btn-ghost">📋 Histórico</a>
+    <a href="/logout" class="btn btn-danger">Sair</a>
+  </div>
+</nav>
+{% endblock %}
+
+{% block content %}
+<div style="max-width:1100px; margin:0 auto; padding:48px 24px;">
+
+  <div style="margin-bottom:32px;">
+    <h1 class="section-title">Catálogo de <em>Pizzas</em></h1>
+    <p style="color:var(--muted);margin-top:8px;font-size:15px;">Escolha a sua favorita e adicione ao carrinho.</p>
+  </div>
+
+  <!-- FILTROS -->
+  <div class="card" style="padding:20px 24px;margin-bottom:28px;display:flex;align-items:center;flex-wrap:wrap;gap:12px;">
+    <input name="search" id="search-input" type="text"
+           placeholder="Buscar pizza…"
+           value="{{ search }}"
+           style="flex:1;min-width:180px;max-width:260px;"
+           oninput="applyFilters()"/>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <button data-category=""         onclick="setCategory(this)" class="btn {% if not category %}btn-primary{% else %}btn-ghost{% endif %}" style="font-size:13px;padding:7px 14px;">Todas</button>
+      <button data-category="classica" onclick="setCategory(this)" class="btn {% if category=='classica' %}btn-primary{% else %}btn-ghost{% endif %}" style="font-size:13px;padding:7px 14px;">Clássica</button>
+      <button data-category="especial" onclick="setCategory(this)" class="btn {% if category=='especial' %}btn-primary{% else %}btn-ghost{% endif %}" style="font-size:13px;padding:7px 14px;">Especial</button>
+      <button data-category="veggie"   onclick="setCategory(this)" class="btn {% if category=='veggie' %}btn-primary{% else %}btn-ghost{% endif %}"   style="font-size:13px;padding:7px 14px;">Veggie</button>
+    </div>
+    <select name="sort" id="sort-select" onchange="applyFilters()" style="width:auto;min-width:180px;">
+      <option value=""           {% if sort=='' %}selected{% endif %}>Ordenar por…</option>
+      <option value="price_asc"  {% if sort=='price_asc' %}selected{% endif %}>Preço: menor → maior</option>
+      <option value="price_desc" {% if sort=='price_desc' %}selected{% endif %}>Preço: maior → menor</option>
+    </select>
+    <a href="/menu" data-testid="clear-filters" class="btn btn-ghost" style="font-size:13px;padding:7px 14px;">✕ Limpar</a>
+  </div>
+
+  <!-- GRID DE PIZZAS -->
+  <div style="display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:20px;">
+
+    {% set pizza_images = {
+      "Calabresa":           "https://images.unsplash.com/photo-1513104890138-7c749659a591?w=400&q=80",
+      "Frango com Catupiry": "https://images.unsplash.com/photo-1571407970349-bc81e7e96d47?w=400&q=80",
+      "Portuguesa":          "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=400&q=80",
+      "Marguerita":          "https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=400&q=80"
+    } %}
+
+    {% for pizza in pizzas %}
+    <div class="card pizza-card fade-in"
+         style="display:flex;flex-direction:column;overflow:hidden;transition:transform .2s,box-shadow .2s;"
+         onmouseover="this.style.transform='translateY(-4px)';this.style.boxShadow='0 16px 40px #00000066'"
+         onmouseout="this.style.transform='';this.style.boxShadow=''">
+
+      <!-- Imagem -->
+      <div style="width:100%;height:190px;overflow:hidden;position:relative;">
+        <img src="{{ pizza_images.get(pizza.name, 'https://images.unsplash.com/photo-1513104890138-7c749659a591?w=400&q=80') }}"
+             alt="{{ pizza.name }}"
+             style="width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s;"
+             onmouseover="this.style.transform='scale(1.06)'"
+             onmouseout="this.style.transform='scale(1)'"/>
+        <span class="category-badge"
+              style="position:absolute;top:12px;right:12px;font-size:11px;font-weight:500;
+                     letter-spacing:1px;text-transform:uppercase;
+                     background:#00000099;backdrop-filter:blur(6px);
+                     border:1px solid #ffffff22;
+                     padding:4px 10px;border-radius:20px;color:#fff;">
+          {{ pizza.category | capitalize }}
+        </span>
+      </div>
+
+      <!-- Info -->
+      <div style="padding:20px 22px 22px;display:flex;flex-direction:column;gap:12px;flex:1;">
+        <div>
+          <h3 style="font-family:'Playfair Display',serif;font-size:19px;color:var(--cream);margin-bottom:3px;">{{ pizza.name }}</h3>
+          <p style="font-size:13px;color:var(--muted);">Pizza artesanal feita na hora</p>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-top:auto;">
+          <span class="pizza-price" style="font-size:22px;font-weight:500;color:var(--orange);">R$ {{ pizza.price }}</span>
+          <a href="/add-to-cart/{{ pizza.id }}" class="btn btn-primary" style="font-size:13px;padding:8px 16px;">
+            + Adicionar
+          </a>
+        </div>
+      </div>
+
+    </div>
+    {% endfor %}
+
+    {% if not pizzas %}
+    <div style="grid-column:1/-1;text-align:center;padding:60px 0;color:var(--muted);">
+      <div style="font-size:40px;margin-bottom:12px;">🔍</div>
+      <p>Nenhuma pizza encontrada para essa busca.</p>
+    </div>
+    {% endif %}
+
+  </div>
+</div>
+
+<script>
+  let currentCategory = "{{ category }}";
+  function setCategory(btn) {
+    currentCategory = btn.dataset.category;
+    applyFilters();
+  }
+  function applyFilters() {
+    const search = document.getElementById("search-input").value;
+    const sort   = document.getElementById("sort-select").value;
+    const params = new URLSearchParams();
+    if (search)          params.set("search",   search);
+    if (currentCategory) params.set("category", currentCategory);
+    if (sort)            params.set("sort",      sort);
+    window.location.href = "/menu?" + params.toString();
+  }
+</script>
+{% endblock %}

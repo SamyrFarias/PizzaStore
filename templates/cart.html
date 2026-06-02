@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+
+{% block nav %}
+<nav>
+  <a href="/menu" class="nav-logo">
+    <div class="nav-logo-icon">🍕</div>
+    <span class="nav-logo-text">Pizza<span>Store</span></span>
+  </a>
+  <div class="nav-right">
+    <a href="/menu" class="btn btn-ghost">← Voltar ao Menu</a>
+    <a href="/logout" class="btn btn-danger">Sair</a>
+  </div>
+</nav>
+{% endblock %}
+
+{% block content %}
+<div style="max-width:700px; margin:0 auto; padding:48px 24px;">
+
+  <div style="margin-bottom:36px;">
+    <h1 class="section-title">Seu <em>Carrinho</em></h1>
+    <p style="color:var(--muted);margin-top:8px;font-size:15px;">Revise seu pedido antes de finalizar.</p>
+  </div>
+
+  {% if items %}
+
+  <div class="card fade-in" style="margin-bottom:20px;">
+    <table>
+      <thead>
+        <tr>
+          <th>Pizza</th>
+          <th>Qtd</th>
+          <th>Subtotal</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for item in items %}
+        <tr>
+          <td>
+            <div style="display:flex;align-items:center;gap:12px;">
+              <div style="width:38px;height:38px;background:linear-gradient(135deg,#3a1a0a,#6b2d0e);border-radius:10px;display:grid;place-items:center;font-size:18px;">🍕</div>
+              <span style="font-weight:500;">{{ item.name }}</span>
+            </div>
+          </td>
+          <td>
+            <span style="background:var(--panel2);border:1px solid var(--border);padding:4px 12px;border-radius:6px;font-size:14px;"
+                  data-testid="quantity-{{ item.name | lower | replace(' ','_') }}">
+              {{ item.quantity }}
+            </span>
+          </td>
+          <td style="color:var(--orange);font-weight:500;">R$ {{ item.subtotal }}</td>
+          <td>
+            <a href="/remove-from-cart/{{ item.pizza_id }}"
+               data-testid="remove-{{ item.name | lower | replace(' ','_') }}"
+               title="Remover item"
+               style="display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;background:#2d1412;border:1px solid #5a2020;border-radius:8px;color:#e06060;text-decoration:none;font-size:15px;transition:all .2s;"
+               onmouseover="this.style.background='#3d1a18'"
+               onmouseout="this.style.background='#2d1412'">✕</a>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card fade-in" style="padding:24px; display:flex; align-items:center; justify-content:space-between;">
+    <div>
+      <p style="font-size:12px;color:var(--muted);letter-spacing:1px;text-transform:uppercase;margin-bottom:4px;">Total do pedido</p>
+      <p style="font-family:'Playfair Display',serif;font-size:32px;color:var(--orange);">R$ {{ total }}</p>
+    </div>
+    <a href="/checkout" data-testid="checkout-btn" class="btn btn-primary" style="padding:13px 28px;font-size:15px;">
+      Finalizar Pedido →
+    </a>
+  </div>
+
+  {% else %}
+
+  <div class="card fade-in" style="padding:60px 24px; text-align:center;">
+    <div style="font-size:52px;margin-bottom:16px;">🛒</div>
+    <h3 style="font-family:'Playfair Display',serif;font-size:22px;color:var(--cream);margin-bottom:8px;">Carrinho vazio</h3>
+    <p style="color:var(--muted);margin-bottom:28px;">Você ainda não adicionou nenhuma pizza.</p>
+    <a href="/menu" class="btn btn-primary">Ver o Cardápio</a>
+  </div>
+
+  {% endif %}
+
+</div>
+{% endblock %}

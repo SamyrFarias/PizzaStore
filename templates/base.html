@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Pizza Store</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:       #0f0d0b;
+      --panel:    #1a1714;
+      --panel2:   #211d19;
+      --border:   #2e2a26;
+      --orange:   #e8642c;
+      --orange-h: #f07840;
+      --cream:    #f5ede0;
+      --muted:    #7a6f65;
+      --input-bg: #231f1b;
+      --success:  #3d9e6e;
+      --danger:   #c0392b;
+    }
+
+    body {
+      min-height: 100vh;
+      background-color: var(--bg);
+      font-family: 'DM Sans', sans-serif;
+      color: var(--cream);
+    }
+
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 80% 10%, #3a1a0a33, transparent),
+        radial-gradient(ellipse 50% 70% at 5%  90%, #1e0f0533, transparent);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .blob {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(90px);
+      opacity: .12;
+      animation: drift 16s ease-in-out infinite alternate;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .blob-1 { width: 500px; height: 500px; background: var(--orange); top: -150px; right: -100px; }
+    .blob-2 { width: 350px; height: 350px; background: #8b1a00; bottom: -100px; left: -80px; animation-delay: -6s; }
+    @keyframes drift { from { transform: translate(0,0) scale(1); } to { transform: translate(25px,18px) scale(1.07); } }
+
+    /* NAV */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: #13100ecc;
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 32px;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 64px;
+    }
+    .nav-logo {
+      display: flex; align-items: center; gap: 10px;
+      text-decoration: none;
+    }
+    .nav-logo-icon {
+      width: 36px; height: 36px;
+      background: var(--orange);
+      border-radius: 9px;
+      display: grid; place-items: center;
+      font-size: 18px;
+      box-shadow: 0 4px 14px #e8642c44;
+    }
+    .nav-logo-text {
+      font-family: 'Playfair Display', serif;
+      font-size: 18px;
+      color: var(--cream);
+    }
+    .nav-logo-text span { color: var(--orange); }
+    .nav-right { display: flex; align-items: center; gap: 8px; }
+    .nav-user {
+      font-size: 13px; color: var(--muted);
+      padding: 6px 12px;
+    }
+
+    /* BUTTONS */
+    .btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 9px 18px;
+      border-radius: 9px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px; font-weight: 500;
+      cursor: pointer; border: none;
+      text-decoration: none;
+      transition: all .2s;
+    }
+    .btn-primary {
+      background: var(--orange); color: #fff;
+      box-shadow: 0 4px 16px #e8642c33;
+    }
+    .btn-primary:hover { background: var(--orange-h); box-shadow: 0 6px 22px #e8642c55; }
+    .btn-ghost {
+      background: transparent; color: var(--muted);
+      border: 1px solid var(--border);
+    }
+    .btn-ghost:hover { color: var(--cream); border-color: #4a4540; background: #ffffff08; }
+    .btn-danger { background: #2d1412; color: #e06060; border: 1px solid #5a2020; }
+    .btn-danger:hover { background: #3d1a18; }
+    .btn:active { transform: scale(.97); }
+
+    /* PAGE WRAPPER */
+    .page { position: relative; z-index: 1; }
+
+    /* CARDS */
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    /* INPUTS */
+    .field { margin-bottom: 18px; }
+    label {
+      display: block;
+      font-size: 11px; font-weight: 500;
+      letter-spacing: 1.2px; text-transform: uppercase;
+      color: var(--muted); margin-bottom: 8px;
+    }
+    input, select {
+      width: 100%;
+      background: var(--input-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 15px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px; color: var(--cream);
+      outline: none;
+      transition: border-color .2s, box-shadow .2s;
+    }
+    input::placeholder { color: #4a4540; }
+    input:focus, select:focus {
+      border-color: var(--orange);
+      box-shadow: 0 0 0 3px #e8642c1a;
+    }
+
+    /* ALERTS */
+    .alert {
+      padding: 14px 18px;
+      border-radius: 10px;
+      font-size: 14px;
+    }
+    .alert-info { background: #1a2530; border: 1px solid #2a3f55; color: #7ab8d4; }
+    .alert-success { background: #132318; border: 1px solid #234d35; color: #6ec99a; }
+
+    /* SECTION HEADER */
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px; color: var(--cream);
+    }
+    .section-title em { font-style: italic; color: var(--orange); }
+
+    /* TABLE */
+    table { width: 100%; border-collapse: collapse; }
+    th {
+      font-size: 11px; font-weight: 500;
+      letter-spacing: 1px; text-transform: uppercase;
+      color: var(--muted);
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+    td {
+      padding: 14px 16px;
+      border-bottom: 1px solid #1e1b18;
+      font-size: 15px; color: var(--cream);
+    }
+    tr:last-child td { border-bottom: none; }
+    tbody tr:hover { background: #ffffff04; }
+
+    /* DIVIDER */
+    .divider { height: 1px; background: var(--border); margin: 24px 0; }
+
+    /* ANIMATION */
+    .fade-in { animation: fadeIn .5s ease both; }
+    @keyframes fadeIn { from { opacity:0; transform: translateY(16px); } to { opacity:1; transform: translateY(0); } }
+  </style>
+</head>
+<body>
+
+<div class="blob blob-1"></div>
+<div class="blob blob-2"></div>
+
+{% block nav %}{% endblock %}
+
+<div class="page">
+  {% block content %}{% endblock %}
+</div>
+
+</body>
+</html>

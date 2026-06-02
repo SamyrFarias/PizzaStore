@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block nav %}
+<nav>
+  <a href="/menu" class="nav-logo">
+    <div class="nav-logo-icon">🍕</div>
+    <span class="nav-logo-text">Pizza<span>Store</span></span>
+  </a>
+  <div class="nav-right">
+    <a href="/menu" class="btn btn-ghost">← Voltar ao Menu</a>
+    <a href="/logout" class="btn btn-danger">Sair</a>
+  </div>
+</nav>
+{% endblock %}
+
+{% block content %}
+<div style="max-width:700px; margin:0 auto; padding:48px 24px;">
+
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:36px;flex-wrap:wrap;gap:16px;">
+    <div>
+      <h1 class="section-title">Histórico de <em>Pedidos</em></h1>
+      <p style="color:var(--muted);margin-top:8px;font-size:15px;">Todos os seus pedidos anteriores.</p>
+    </div>
+    {% if orders %}
+    <a href="/history/clear" data-testid="clear-history" class="btn btn-danger" style="font-size:13px;">
+      🗑 Limpar histórico
+    </a>
+    {% endif %}
+  </div>
+
+  {% if orders %}
+
+    {% for order in orders %}
+    <div class="card fade-in" data-testid="order-item"
+         style="padding:24px;margin-bottom:16px;display:flex;align-items:center;justify-content:space-between;gap:16px;">
+      <div style="display:flex;align-items:center;gap:16px;">
+        <div style="width:46px;height:46px;background:linear-gradient(135deg,#3a1a0a,#6b2d0e);border-radius:12px;display:grid;place-items:center;font-size:22px;flex-shrink:0;">🍕</div>
+        <div>
+          <p style="font-size:12px;color:var(--muted);letter-spacing:1px;text-transform:uppercase;margin-bottom:4px;">Pedido #{{ order.id }}</p>
+          <p style="font-size:16px;font-weight:500;color:var(--cream);">{{ order.pizzas if order.pizzas else "Pizza" }}</p>
+        </div>
+      </div>
+      <div style="text-align:right;flex-shrink:0;">
+        <p style="font-size:20px;font-weight:500;color:var(--orange);">R$ {{ order.total }}</p>
+        <p style="font-size:12px;color:var(--muted);margin-top:2px;">{{ order.date if order.date else "" }}</p>
+      </div>
+    </div>
+    {% endfor %}
+
+  {% else %}
+
+  <div class="card fade-in" style="padding:60px 24px; text-align:center;">
+    <div style="font-size:52px;margin-bottom:16px;">📋</div>
+    <h3 style="font-family:'Playfair Display',serif;font-size:22px;color:var(--cream);margin-bottom:8px;">Nenhum pedido ainda</h3>
+    <p style="color:var(--muted);margin-bottom:28px;">Seu histórico de pedidos aparecerá aqui.</p>
+    <a href="/menu" class="btn btn-primary">Fazer meu primeiro pedido</a>
+  </div>
+
+  {% endif %}
+
+</div>
+{% endblock %}

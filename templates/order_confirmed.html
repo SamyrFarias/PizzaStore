@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block nav %}
+<nav>
+  <a href="/menu" class="nav-logo">
+    <div class="nav-logo-icon">🍕</div>
+    <span class="nav-logo-text">Pizza<span>Store</span></span>
+  </a>
+  <div class="nav-right">
+    <a href="/history" class="btn btn-ghost">📋 Histórico</a>
+    <a href="/menu" class="btn btn-primary">Novo Pedido</a>
+  </div>
+</nav>
+{% endblock %}
+
+{% block content %}
+<div style="min-height:80vh;display:flex;align-items:center;justify-content:center;padding:24px;">
+  <div class="card fade-in" style="max-width:480px;width:100%;padding:52px 44px;text-align:center;">
+
+    <div style="width:72px;height:72px;background:linear-gradient(135deg,#1a3a28,#234d35);border-radius:20px;display:grid;place-items:center;font-size:36px;margin:0 auto 24px;">✓</div>
+
+    <h1 style="font-family:'Playfair Display',serif;font-size:28px;color:var(--cream);margin-bottom:8px;">
+      Pedido <em style="color:var(--success);">confirmado</em>!
+    </h1>
+    <p style="color:var(--muted);font-size:15px;margin-bottom:28px;">
+      Seu pedido foi recebido e está sendo preparado com muito carinho. 🍕
+    </p>
+
+    <div class="alert alert-success" style="margin-bottom:28px;text-align:left;">
+      <p style="font-size:13px;letter-spacing:1px;text-transform:uppercase;color:#4a8a65;margin-bottom:6px;">Itens do pedido</p>
+      <p style="font-size:15px;">{{ items }}</p>
+      <div class="divider" style="margin:12px 0;"></div>
+      <p style="font-size:13px;color:#4a8a65;">Total pago: <strong style="color:var(--success);">R$ {{ total }}</strong></p>
+    </div>
+
+    <div style="display:flex;gap:12px;justify-content:center;">
+      <a href="/history" class="btn btn-ghost">Ver Histórico</a>
+      <a href="/menu" class="btn btn-primary">Fazer outro pedido</a>
+    </div>
+
+  </div>
+</div>
+{% endblock %}

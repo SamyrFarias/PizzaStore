@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div style="min-height:100vh; display:flex; align-items:center; justify-content:center; padding:24px;">
+
+  <div class="card fade-in" style="width:100%; max-width:420px; padding:52px 44px 44px;">
+
+    <div style="display:flex; align-items:center; gap:10px; margin-bottom:36px;">
+      <div style="width:44px;height:44px;background:var(--orange);border-radius:12px;display:grid;place-items:center;font-size:22px;box-shadow:0 6px 20px #e8642c44;">🍕</div>
+      <span style="font-family:'Playfair Display',serif;font-size:22px;color:var(--cream);">Pizza<span style="color:var(--orange);">Store</span></span>
+    </div>
+
+    <h1 style="font-family:'Playfair Display',serif;font-size:32px;color:var(--cream);margin-bottom:6px;">
+      Crie sua <em style="font-style:italic;color:var(--orange);">conta</em>
+    </h1>
+    <p style="font-size:14px;color:var(--muted);margin-bottom:36px;">Rápido, fácil e sem complicação.</p>
+
+    <form method="POST">
+      <div class="field">
+        <label for="name">Nome</label>
+        <input id="name" name="name" type="text" placeholder="Seu nome completo" required/>
+      </div>
+      <div class="field">
+        <label for="email">E-mail</label>
+        <input id="email" name="email" type="email" placeholder="seu@email.com" required/>
+      </div>
+      <div class="field">
+        <label for="password">Senha</label>
+        <input id="password" name="password" type="password" placeholder="••••••••" required/>
+      </div>
+      <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;padding:13px;margin-top:4px;">
+        Criar conta
+      </button>
+    </form>
+
+    <div class="divider"></div>
+
+    <p style="text-align:center;font-size:14px;color:var(--muted);">
+      Já tem conta?
+      <a href="/" style="color:var(--orange);text-decoration:none;font-weight:500;">Entrar</a>
+    </p>
+
+  </div>
+</div>
+{% endblock %}

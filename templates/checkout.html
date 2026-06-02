@@ -1,0 +1,140 @@
+{% extends "base.html" %}
+
+{% block nav %}
+<nav>
+  <a href="/menu" class="nav-logo">
+    <div class="nav-logo-icon">🍕</div>
+    <span class="nav-logo-text">Pizza<span>Store</span></span>
+  </a>
+  <div class="nav-right">
+    <a href="/cart" class="btn btn-ghost">← Voltar ao Carrinho</a>
+    <a href="/logout" class="btn btn-danger">Sair</a>
+  </div>
+</nav>
+{% endblock %}
+
+{% block content %}
+<div style="max-width:520px; margin:0 auto; padding:48px 24px;">
+
+  <div style="margin-bottom:32px;">
+    <h1 class="section-title">Forma de <em>Pagamento</em></h1>
+    <p style="color:var(--muted);margin-top:8px;font-size:15px;">Escolha como deseja pagar.</p>
+  </div>
+
+  <!-- Seleção de método -->
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:28px;" id="method-selector">
+
+    <button data-testid="payment-credit-card"
+            onclick="selectMethod('credit')"
+            class="card btn"
+            style="padding:24px;flex-direction:column;gap:8px;align-items:center;justify-content:center;border:2px solid var(--border);cursor:pointer;background:var(--panel);">
+      <span style="font-size:28px;">💳</span>
+      <span style="font-size:14px;font-weight:500;color:var(--cream);">Cartão de Crédito</span>
+    </button>
+
+    <button data-testid="payment-pix"
+            onclick="selectMethod('pix')"
+            class="card btn"
+            style="padding:24px;flex-direction:column;gap:8px;align-items:center;justify-content:center;border:2px solid var(--border);cursor:pointer;background:var(--panel);">
+      <span style="font-size:28px;">⚡</span>
+      <span style="font-size:14px;font-weight:500;color:var(--cream);">PIX</span>
+    </button>
+
+  </div>
+
+  <!-- Formulário Cartão -->
+  <form method="POST" action="/confirm-order" id="form-credit"
+        style="display:none;" class="card fade-in" style="padding:28px;">
+    <input type="hidden" name="method" value="credit_card"/>
+    <div style="padding:28px;display:flex;flex-direction:column;gap:0;">
+      <div class="field">
+        <label>Número do Cartão</label>
+        <input name="card_number" placeholder="4111 1111 1111 1111" maxlength="19"/>
+      </div>
+      <div class="field">
+        <label>Nome no Cartão</label>
+        <input name="card_name" placeholder="NOME SOBRENOME"/>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+        <div class="field">
+          <label>Validade</label>
+          <input name="card_expiry" placeholder="MM/AA" maxlength="5"/>
+        </div>
+        <div class="field">
+          <label>CVV</label>
+          <input name="card_cvv" placeholder="123" maxlength="4"/>
+        </div>
+      </div>
+      <div class="divider"></div>
+      <div style="display:flex;align-items:center;justify-content:space-between;">
+        <span style="font-family:'Playfair Display',serif;font-size:24px;color:var(--orange);">R$ {{ total }}</span>
+        <button data-testid="confirm-payment" type="submit" class="btn btn-primary" style="padding:12px 24px;">
+          Confirmar Pagamento
+        </button>
+      </div>
+    </div>
+  </form>
+
+  <!-- PIX -->
+  <div id="form-pix" style="display:none;" class="card fade-in">
+    <div style="padding:32px;display:flex;flex-direction:column;align-items:center;gap:20px;text-align:center;">
+      <div data-testid="pix-qrcode"
+           style="width:160px;height:160px;background:#fff;border-radius:12px;display:grid;place-items:center;padding:10px;">
+        <!-- QR Code simulado -->
+        <svg width="140" height="140" viewBox="0 0 140 140">
+          <rect width="140" height="140" fill="white"/>
+          <rect x="10" y="10" width="50" height="50" fill="none" stroke="black" stroke-width="4"/>
+          <rect x="18" y="18" width="34" height="34" fill="black"/>
+          <rect x="80" y="10" width="50" height="50" fill="none" stroke="black" stroke-width="4"/>
+          <rect x="88" y="18" width="34" height="34" fill="black"/>
+          <rect x="10" y="80" width="50" height="50" fill="none" stroke="black" stroke-width="4"/>
+          <rect x="18" y="88" width="34" height="34" fill="black"/>
+          <rect x="80" y="80" width="8" height="8" fill="black"/>
+          <rect x="92" y="80" width="8" height="8" fill="black"/>
+          <rect x="104" y="80" width="8" height="8" fill="black"/>
+          <rect x="80" y="92" width="8" height="8" fill="black"/>
+          <rect x="104" y="92" width="8" height="8" fill="black"/>
+          <rect x="80" y="104" width="8" height="8" fill="black"/>
+          <rect x="92" y="104" width="8" height="8" fill="black"/>
+          <rect x="104" y="104" width="8" height="8" fill="black"/>
+        </svg>
+      </div>
+      <div>
+        <p style="font-size:14px;color:var(--muted);margin-bottom:4px;">Valor a pagar</p>
+        <p style="font-family:'Playfair Display',serif;font-size:28px;color:var(--orange);">R$ {{ total }}</p>
+      </div>
+      <p style="font-size:13px;color:var(--muted);">Escaneie o QR Code ou use a chave PIX abaixo.</p>
+      <div style="background:var(--panel2);border:1px solid var(--border);border-radius:10px;padding:10px 18px;font-size:13px;color:var(--cream);word-break:break-all;">
+        pizza-store@pagamento.com
+      </div>
+      <form method="POST" action="/confirm-order">
+        <input type="hidden" name="method" value="pix"/>
+        <button data-testid="confirm-pix" type="submit" class="btn btn-primary" style="padding:12px 28px;font-size:15px;">
+          ✓ Confirmar Pagamento PIX
+        </button>
+      </form>
+    </div>
+  </div>
+
+</div>
+
+<script>
+function selectMethod(method) {
+  document.getElementById("form-credit").style.display = "none";
+  document.getElementById("form-pix").style.display   = "none";
+  if (method === "credit") {
+    document.getElementById("form-credit").style.display = "block";
+  } else {
+    document.getElementById("form-pix").style.display = "block";
+  }
+  // highlight selected button
+  document.querySelectorAll("#method-selector button").forEach(btn => {
+    btn.style.borderColor = "var(--border)";
+  });
+  const sel = method === "credit"
+    ? '[data-testid="payment-credit-card"]'
+    : '[data-testid="payment-pix"]';
+  document.querySelector(sel).style.borderColor = "var(--orange)";
+}
+</script>
+{% endblock %}
